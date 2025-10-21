@@ -17,7 +17,7 @@ __all__ = ['SSEClient']
 _FIELD_SEPARATOR = ':'
 
 
-class SSEClient(object):
+class SSEClient():
     """Implementation of a SSE client.
 
     See http://www.w3.org/TR/2009/WD-eventsource-20091029/ for the
