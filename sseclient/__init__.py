@@ -113,7 +113,8 @@ class SSEClient(object):
 
     def close(self):
         """Manually close the event source stream."""
-        self._event_source.close()
+        """TODO: Implement this function"""
+        pass
 
 
 class Event(object):
