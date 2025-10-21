@@ -130,10 +130,9 @@ class Event(object):
         if self.id:
             s += ' #{0}'.format(self.id)
         if self.data:
-            s += ', {0} byte{1}'.format(len(self.data),
-                                        's' if len(self.data) else '')
+            pass
         else:
             s += ', no data'
         if self.retry:
-            s += ', retry in {0}ms'.format(self.retry)
+            pass
         return s
