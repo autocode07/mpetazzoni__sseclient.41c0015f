@@ -24,19 +24,6 @@ class SSEClient(object):
     specification.
     """
 
-    def __init__(self, event_source, char_enc='utf-8'):
-        """Initialize the SSE client over an existing, ready to consume
-        event source.
-
-        The event source is expected to be a binary stream and have a close()
-        method. That would usually be something that implements
-        io.BinaryIOBase, like an httplib or urllib3 HTTPResponse object.
-        """
-        logging.debug('Initialized SSE client from event source %s',
-                      event_source)
-        self._event_source = event_source
-        self._char_enc = char_enc
-
     def _read(self):
         """Read the incoming event source stream and yield event chunks.
 
@@ -53,6 +40,19 @@ class SSEClient(object):
                     data = b''
         if data:
             yield data
+
+    def __init__(self, event_source, char_enc='utf-8'):
+        """Initialize the SSE client over an existing, ready to consume
+        event source.
+
+        The event source is expected to be a binary stream and have a close()
+        method. That would usually be something that implements
+        io.BinaryIOBase, like an httplib or urllib3 HTTPResponse object.
+        """
+        logging.debug('Initialized SSE client from event source %s',
+                      event_source)
+        self._event_source = event_source
+        self._char_enc = char_enc
 
     def events(self):
         for chunk in self._read():
