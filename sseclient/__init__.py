@@ -120,6 +120,7 @@ class Event(object):
     """Representation of an event from the event stream."""
 
     def __init__(self, id=None, event='message', data='', retry=None):
+        """TODO: Implement this function"""
         self.id = id
         self.event = event
         self.data = data
