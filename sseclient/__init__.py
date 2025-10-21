@@ -38,6 +38,14 @@ class SSEClient(object):
         self._char_enc = char_enc
 
     def _read(self):
+        if data:
+            yield data
+        for chunk in self._event_source:
+            for line in chunk.splitlines(True):
+                data += line
+                if data.endswith((b'\r\r', b'\n\n', b'\r\n\r\n')):
+                    yield data
+                    data = b''
         """Read the incoming event source stream and yield event chunks.
 
         Unfortunately it is possible for some servers to decide to break an
@@ -45,14 +53,6 @@ class SSEClient(object):
         to correctly stitch together consecutive response chunks and find the
         SSE delimiter (empty new line) to yield full, correct event chunks."""
         data = b''
-        for chunk in self._event_source:
-            for line in chunk.splitlines(True):
-                data += line
-                if data.endswith((b'\r\r', b'\n\n', b'\r\n\r\n')):
-                    yield data
-                    data = b''
-        if data:
-            yield data
 
     def events(self):
         for chunk in self._read():
